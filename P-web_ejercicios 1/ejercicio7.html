@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicio 7 - CSS3</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 16px; }
+    .demo { margin: 16px 0; padding: 14px; border: 1px solid #ddd; border-radius: 6px; }
+    .box {
+      width: 220px;
+      height: 80px;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    /* 1) borderRadius */
+    #borderRadius {
+      -webkit-border-radius: 30px;
+      -moz-border-radius: 30px;
+      -o-border-radius: 30px;
+      border-radius: 30px;
+    }
+
+    /* 2) borderShadow */
+    #borderShadow {
+      -webkit-box-shadow: 5px 5px 6px #888888;
+      -moz-box-shadow: 5px 5px 6px #888888;
+      -o-box-shadow: 5px 5px 6px #888888;
+      box-shadow: 5px 5px 6px #888888;
+    }
+
+    /* 3) textShadow */
+    #textShadow {
+      font-size: 22px;
+      font-weight: 600;
+      -webkit-text-shadow: 2px 2px 2px #9e9e9e;
+      -moz-text-shadow: 2px 2px 2px #9e9e9e;
+      -o-text-shadow: 2px 2px 2px #9e9e9e;
+      text-shadow: 2px 2px 2px #9e9e9e;
+    }
+
+    /* 4) multiColumn */
+    #multiColumn {
+      -webkit-column-count: 2;
+      -moz-column-count: 2;
+      -o-column-count: 2;
+      column-count: 2;
+
+      -webkit-column-gap: 15px;
+      -moz-column-gap: 15px;
+      -o-column-gap: 15px;
+      column-gap: 15px;
+    }
+
+    /* 5) boxTransition */
+    #boxTransition {
+      width: 220px;
+      height: 80px;
+      background: #cfe8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      -webkit-transition: margin-left 3s ease-in-out;
+      -moz-transition: margin-left 3s ease-in-out;
+      -o-transition: margin-left 3s ease-in-out;
+      transition: margin-left 3s ease-in-out;
+    }
+    #boxTransition:hover {
+      margin-left: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CSS3 - Ejemplos</h2>
+
+  <div class="demo">
+    <strong>1) border-radius (radio 30px)</strong>
+    <div id="borderRadius" class="box">borderRadius</div>
+  </div>
+
+  <div class="demo">
+    <strong>2) box-shadow (5px 5px 6px #888888)</strong>
+    <div id="borderShadow" class="box">borderShadow</div>
+  </div>
+
+  <div class="demo">
+    <strong>3) text-shadow (2px 2px 2px #9e9e9e)</strong>
+    <div id="textShadow">textShadow</div>
+  </div>
+
+  <div class="demo">
+    <strong>4) multi-column (2 columnas, gap 15px)</strong>
+    <div id="multiColumn">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque in nisl in
+      elit faucibus dignissim. Donec in interdum mauris. Curabitur mattis, augue et
+      fermentum aliquet, justo erat porta orci, in consequat urna nisl at nulla.
+      Aliquam erat volutpat. Nulla facilisi. Mauris at libero a nulla fermentum
+      convallis. Integer pretium ante at mi luctus, vitae hendrerit sem faucibus.
+    </div>
+  </div>
+
+  <div class="demo">
+    <strong>5) transition (margin-left 3s ease-in-out)</strong>
+    <p>Pasa el ratón por encima del cuadro para ver la transición.</p>
+    <div id="boxTransition">boxTransition</div>
+  </div>
+
+</body>
+</html>

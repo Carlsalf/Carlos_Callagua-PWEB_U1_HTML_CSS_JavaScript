@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicio 5 - Geolocalización</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 16px; }
+    #map { width: 100%; height: 360px; border: 1px solid #ddd; }
+    .row { margin: 8px 0; }
+    code { background: #f6f6f6; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <h2>Geolocalización</h2>
+  <p>Pulse el botón para obtener la posición actual y mostrarla en el mapa.</p>
+
+  <button onclick="getLocation()">Obtener ubicación</button>
+
+  <div class="row">
+    <strong>Coordenadas:</strong> <span id="coords">---</span>
+  </div>
+
+  <div id="map"></div>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        alert("Geolocalización no soportada por el navegador.");
+        return;
+      }
+      // Línea clave pedida en el enunciado:
+      navigator.geolocation.getCurrentPosition(showPosition, showError);
+    }
+
+    function showPosition(position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      document.getElementById("coords").textContent = lat.toFixed(6) + ", " + lng.toFixed(6);
+
+      // Mapa usando Google Maps embed (sin API key)
+      const url = "https://maps.google.com/maps?q=" + lat + "," + lng + "&z=16&output=embed";
+      document.getElementById("map").innerHTML =
+        '<iframe width="100%" height="360" frameborder="0" style="border:0" src="' + url + '" allowfullscreen></iframe>';
+    }
+
+    function showError(err) {
+      switch (err.code) {
+        case err.PERMISSION_DENIED:
+          alert("Permiso denegado para obtener la ubicación.");
+          break;
+        case err.POSITION_UNAVAILABLE:
+          alert("Posición no disponible.");
+          break;
+        case err.TIMEOUT:
+          alert("Tiempo de espera agotado.");
+          break;
+        default:
+          alert("Error al obtener la ubicación.");
+      }
+    }
+  </script>
+
+</body>
+</html>

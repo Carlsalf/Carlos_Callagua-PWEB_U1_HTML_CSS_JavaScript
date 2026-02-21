@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejercicio 1.1 - Rejilla Bootstrap</title>
+
+    <!-- Bootstrap basico -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+
+  <body>
+
+    <div class="container my-4">
+
+      <!-- Fila 1, tres colores -->
+      <div class="row">
+        <!-- xs: col-12 | sm: col-sm-4 -->
+        <div class="col-12 col-sm-4 bg-primary" style="height:60px;"></div>
+        <div class="col-12 col-sm-4 bg-warning" style="height:60px;"></div>
+        <div class="col-12 col-sm-4 bg-success" style="height:60px;"></div>
+      </div>
+
+      <!-- Fila 2, color rojo igual en todos los tamaños -->
+      <div class="row mt-2">
+        <div class="col-12 bg-danger" style="height:60px;"></div>
+      </div>
+
+    </div>
+
+    <!-- JS oficial de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

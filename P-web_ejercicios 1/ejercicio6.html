@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicio 6 - Almacenamiento Offline</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 16px; }
+    #contenedor-nota {
+      width: 420px;
+      max-width: 100%;
+      min-height: 280px;
+      padding: 18px;
+      box-sizing: border-box;
+      background-image: url("imgs/stickynote.jpg");
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      resize: vertical;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.88);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .actions { margin-top: 10px; display: flex; gap: 10px; }
+    button { padding: 8px 12px; cursor: pointer; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+
+  <h2>Nota (localStorage)</h2>
+  <div id="contenedor-nota">
+    <textarea id="note" placeholder="Escribe tu nota..."></textarea>
+    <div class="actions">
+      <button onclick="guardarNota()">Guardar</button>
+      <button onclick="borrarNota()">Borrar</button>
+    </div>
+    <small>Se guarda usando localStorage con la clave <strong>savedNote</strong>.</small>
+  </div>
+
+  <script>
+    const KEY = "savedNote";
+
+    function cargarNota() {
+      const saved = localStorage.getItem(KEY);
+      if (saved !== null) {
+        document.getElementById("note").value = saved;
+      }
+    }
+
+    function guardarNota() {
+      const value = document.getElementById("note").value;
+      localStorage.setItem(KEY, value);
+      alert("Nota guardada.");
+    }
+
+    function borrarNota() {
+      // Nota: el enunciado menciona 'clear' (borra todo). Aquí lo aplicamos.
+      localStorage.clear();
+      document.getElementById("note").value = "";
+      alert("Nota borrada.");
+    }
+
+    // Carga inicial
+    cargarNota();
+
+    // Guardado automático al escribir
+    document.getElementById("note").addEventListener("input", () => {
+      localStorage.setItem(KEY, document.getElementById("note").value);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicios 2 - Ejercicio 3: Validación de formulario</title>
+  <style>
+    body{background: gray; font-family: Georgia, 'Times New Roman', serif; margin:0;}
+
+    .box{
+      width: 400px;
+      max-width: calc(100% - 40px);
+      margin: 90px auto;
+      background: #ccc;
+      border: 2px solid silver;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .row{display:flex; align-items:center; gap:14px; margin: 18px 0 8px;}
+    label{width:120px; font-size: 34px; color:#4b5b6b;}
+    input{
+      flex:1;
+      padding: 12px 14px;
+      font-size: 20px;
+      border: 2px solid #d0d0d0;
+      border-radius: 4px;
+      outline: none;
+      background: #fff;
+    }
+
+    .err{
+      display:none;
+      margin-left: 134px;
+      color: #d43b3b;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .btnRow{display:flex; justify-content:center; margin-top: 26px;}
+    button{
+      width: 170px;
+      height: 64px;
+      font-size: 26px;
+      cursor:pointer;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      background: linear-gradient(#ffffff, #eaeaea);
+    }
+
+    .ok{
+      display:none;
+      text-align:center;
+      margin-top: 16px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a6b2a;
+    }
+
+    .invalid{
+      border-color: #d43b3b !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="row">
+      <label for="usuario">Usuario:</label>
+      <input id="usuario" type="text" placeholder="miusuario..." />
+    </div>
+    <div id="errUsuarioReq" class="err">El campo usuario es requerido</div>
+    <div id="errUsuarioMin" class="err">El usuario debe tener al menos 3 caracteres</div>
+
+    <div class="row" style="margin-top:26px;">
+      <label for="password">Contraseña:</label>
+      <input id="password" type="password" placeholder="" />
+    </div>
+    <div id="errPassReq" class="err">El campo password es requerido</div>
+    <div id="errPassMin" class="err">El password debe tener al menos 3 caracteres</div>
+
+    <div class="btnRow">
+      <button type="button" onclick="validar()">Entrar</button>
+    </div>
+
+    <div id="ok" class="ok">¡Validación correcta!</div>
+  </div>
+
+<script>
+  function hide(id){ document.getElementById(id).style.display = 'none'; }
+  function show(id){ document.getElementById(id).style.display = 'block'; }
+
+  function resetUI(){
+    hide('errUsuarioReq');
+    hide('errUsuarioMin');
+    hide('errPassReq');
+    hide('errPassMin');
+    hide('ok');
+
+    document.getElementById('usuario').classList.remove('invalid');
+    document.getElementById('password').classList.remove('invalid');
+  }
+
+  function validar(){
+    resetUI();
+
+    const usuario = document.getElementById('usuario');
+    const password = document.getElementById('password');
+
+    const u = (usuario.value || '').trim();
+    const p = (password.value || '').trim();
+
+    let hasErrors = false;
+
+    // Usuario
+    if(u === ''){
+      show('errUsuarioReq');
+      usuario.classList.add('invalid');
+      hasErrors = true;
+    } else if(u.length < 3){
+      show('errUsuarioMin');
+      usuario.classList.add('invalid');
+      hasErrors = true;
+    }
+
+    // Password
+    if(p === ''){
+      show('errPassReq');
+      password.classList.add('invalid');
+      hasErrors = true;
+    } else if(p.length < 3){
+      show('errPassMin');
+      password.classList.add('invalid');
+      hasErrors = true;
+    }
+
+    if(!hasErrors){
+      show('ok');
+    }
+  }
+</script>
+</body>
+</html>

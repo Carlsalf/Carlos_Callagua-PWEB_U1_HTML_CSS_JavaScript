@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicios 2 </title>
+  <style>
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:40px;}
+    .row{margin:10px 0;}
+    label{display:inline-block; width:110px; font-weight:700;}
+    input{width:240px; padding:8px 10px; font-size:16px;}
+    .result{font-size:18px; font-weight:700;}
+    .btns{margin-top:14px;}
+    button{padding:10px 14px; margin-right:10px; font-size:16px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <h1>Ejercicios 2 </h1>
+  <h2>Ejercicio 1 - Calculadora sencilla </h2>
+
+  <div class="row">
+    <label for="op1">Operando 1:</label>
+    <input id="op1" type="text" inputmode="decimal" placeholder="Escribe un número" />
+  </div>
+  <div class="row">
+    <label for="op2">Operando 2:</label>
+    <input id="op2" type="text" inputmode="decimal" placeholder="Escribe un número" />
+  </div>
+
+  <div class="row result">Resultado: <span id="res">—</span></div>
+
+  <div class="btns">
+    <button type="button" onclick="sumar()">Suma</button>
+    <button type="button" onclick="restar()">Resta</button>
+    <button type="button" onclick="multiplicar()">Multiplicación</button>
+    <button type="button" onclick="dividir()">División</button>
+  </div>
+
+<script>
+  function getNums(){
+    const aRaw = document.getElementById('op1').value;
+    const bRaw = document.getElementById('op2').value;
+
+    if(aRaw.trim()==='' || bRaw.trim()===''){
+      alert('Debes introducir valores en ambos operandos.');
+      return null;
+    }
+
+    const a = parseFloat(aRaw);
+    const b = parseFloat(bRaw);
+
+    if(Number.isNaN(a) || Number.isNaN(b)){
+      alert('Introduce números válidos (usa punto para decimales).');
+      return null;
+    }
+
+    return {a,b};
+  }
+
+  function setRes(value){
+    document.getElementById('res').innerHTML = value;
+  }
+
+  function sumar(){
+    const n = getNums();
+    if(!n) return;
+    setRes(n.a + n.b);
+  }
+
+  function restar(){
+    const n = getNums();
+    if(!n) return;
+    setRes(n.a - n.b);
+  }
+
+  function multiplicar(){
+    const n = getNums();
+    if(!n) return;
+    setRes(n.a * n.b);
+  }
+
+  function dividir(){
+    const n = getNums();
+    if(!n) return;
+    const r = n.a / n.b;
+    if(!Number.isFinite(r)){
+      alert('División no válida (por ejemplo, división entre 0).');
+      return;
+    }
+    setRes(r);
+  }
+</script>
+</body>
+</html>

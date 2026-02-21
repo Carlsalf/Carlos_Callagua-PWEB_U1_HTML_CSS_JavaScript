@@ -1,0 +1,80 @@
+/* ejercicio3_css.css */
+
+/* Estructura general (HTML5) */
+header, nav, article, footer {
+  width: 100%;
+  clear: left;
+  box-sizing: border-box;
+}
+
+/* Header */
+header {
+  background: #005682;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header img {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+header span {
+  color: #ffffff;
+  font-size: 16pt;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Nav */
+nav {
+  background: #ffffff;
+  padding: 10px 16px;
+}
+.navElement {
+  float: left;
+  background: #f0f0f0;
+  padding: 10px 18px;
+  margin-right: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  user-select: none;
+}
+.navElement a {
+  color: #000000;
+  text-decoration: none;
+  display: block;
+}
+.navElement:hover {
+  background: #005682;
+}
+.navElement a:hover {
+  color: #ffffff;
+}
+.visited {
+  background: #005682;
+}
+.visited a {
+  color: #ffffff;
+}
+
+/* Article (contenido) */
+article {
+  padding: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+article h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0 0 10px 0;
+}
+
+/* Footer */
+footer {
+  padding: 10px 16px;
+  color: #808080;
+  font-family: Arial, Helvetica, sans-serif;
+  border-top: 1px solid #e6e6e6;
+  margin-top: 10px;
+}

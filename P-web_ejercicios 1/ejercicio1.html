@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicio 1 - Estructura en HTML</title>
+  <style>
+    /* Estructura general */
+    #header, #nav, #content, #footer {
+      width: 100%;
+      clear: left;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    #header {
+      background: #005682;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #header img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    #header span {
+      color: #ffffff;
+      font-size: 16pt;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Nav */
+    #nav {
+      background: #ffffff;
+      padding: 10px 16px;
+    }
+    .navElement {
+      float: left;
+      background: #f0f0f0;
+      padding: 10px 18px;
+      margin-right: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: default;
+      user-select: none;
+    }
+    .navElement:hover {
+      background: #005682;
+      color: #ffffff;
+    }
+
+    /* Content */
+    #content {
+      padding: 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    #content h2 {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0 0 10px 0;
+    }
+
+    /* Footer */
+    #footer {
+      padding: 10px 16px;
+      color: #808080;
+      font-family: Arial, Helvetica, sans-serif;
+      border-top: 1px solid #e6e6e6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="header">
+    <!-- Nota: coloca en /imgs el archivo logo.jpg -->
+    <img src="imgs/logo.jpg" alt="Logo" />
+    <span>PHDM</span>
+  </div>
+
+  <div id="nav">
+    <div class="navElement">Inicio</div>
+    <div class="navElement">Contenidos</div>
+    <div class="navElement">Profesorado</div>
+  </div>
+
+  <div id="content">
+    <h2>Objetivo principal</h2>
+    <p>
+      Obtener una capacitación profesional para el desarrollo de aplicaciones nativas y aplicaciones web
+      para dispositivos móviles, incluyendo su concepción, diseño, desarrollo y distribución.
+    </p>
+
+    <p>Este objetivo puede desglosarse en los siguientes:</p>
+    <ul>
+  <li>Comprender las particularidades específicas del desarrollo de aplicaciones para dispositivos móviles.</li>
+  <li>Conocer las principales herramientas de desarrollo para diferentes tipos de dispositivos móviles.</li>
+  <li>Aprender los conceptos técnicos necesarios para el desarrollo de aplicaciones profesionales.</li>
+  <li>Capacitar para el diseño de aplicaciones específicas, comprendiendo diferencias con la web tradicional.</li>
+</ul>
+  </div>
+
+  <div id="footer">
+    Dept. Ciencia de la Computación e IA
+  </div>
+
+</body>
+</html>

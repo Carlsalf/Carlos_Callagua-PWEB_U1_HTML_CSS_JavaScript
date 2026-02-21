@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ejercicios 2 - Ejercicio 2: Calculadora avanzada</title>
+  <style>
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:40px;}
+    h1{margin-bottom:6px;}
+    h2{margin-top:0;}
+
+    .calc{
+      width: 520px;
+      max-width: 100%;
+      margin-top: 18px;
+    }
+
+    .screen{
+      height: 64px;
+      border: 2px solid #333;
+      background:#f3f3f3;
+      padding: 10px 12px;
+      font-size: 28px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      overflow:hidden;
+      user-select:none;
+    }
+
+    table{border-collapse:separate; border-spacing: 14px 14px; margin-top:16px;}
+    button{
+      width: 88px;
+      height: 70px;
+      font-size: 22px;
+      cursor: pointer;
+      background: #f6f6f6;
+      border: 2px solid #777;
+      border-radius: 6px;
+    }
+    button:active{transform: translateY(1px);}
+
+    .op{font-weight:700;}
+    .cbtn{font-weight:700;}
+  </style>
+</head>
+<body>
+  <h1>Ejercicios 2 </h1>
+  <h2>Ejercicio 2 - Calculadora avanzada </h2>
+
+  <div class="calc">
+    <div id="pantalla" class="screen"></div>
+
+    <table>
+      <tr>
+        <td colspan="3"></td>
+        <td><button class="cbtn" type="button" onclick="limpiar()">C</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" onclick="setValue('7')">7</button></td>
+        <td><button type="button" onclick="setValue('8')">8</button></td>
+        <td><button type="button" onclick="setValue('9')">9</button></td>
+        <td><button class="op" type="button" onclick="setValue('/')">/</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" onclick="setValue('4')">4</button></td>
+        <td><button type="button" onclick="setValue('5')">5</button></td>
+        <td><button type="button" onclick="setValue('6')">6</button></td>
+        <td><button class="op" type="button" onclick="setValue('*')">*</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" onclick="setValue('1')">1</button></td>
+        <td><button type="button" onclick="setValue('2')">2</button></td>
+        <td><button type="button" onclick="setValue('3')">3</button></td>
+        <td><button class="op" type="button" onclick="setValue('-')">-</button></td>
+      </tr>
+      <tr>
+        <td><button type="button" onclick="setValue('0')">0</button></td>
+        <td><button type="button" onclick="setValue('.')">.</button></td>
+        <td><button class="op" type="button" onclick="calcular()">=</button></td>
+        <td><button class="op" type="button" onclick="setValue('+')">+</button></td>
+      </tr>
+    </table>
+  </div>
+
+<script>
+  const pantalla = document.getElementById('pantalla');
+  let hasError = false;
+
+  function limpiar(){
+    pantalla.innerHTML = '';
+    hasError = false;
+  }
+
+  function setValue(valor){
+    if(hasError){
+      // después de ERROR, cualquier entrada limpia
+      pantalla.innerHTML = '';
+      hasError = false;
+    }
+    pantalla.innerHTML += valor;
+  }
+
+  function calcular(){
+    const expr = (pantalla.innerHTML || '').trim();
+
+    if(expr === ''){
+      pantalla.innerHTML = 'ERROR';
+      hasError = true;
+      return;
+    }
+
+    try {
+      const r = eval(expr);
+      if(!Number.isFinite(r) || Number.isNaN(r)){
+        pantalla.innerHTML = 'ERROR';
+        hasError = true;
+        return;
+      }
+      pantalla.innerHTML = r;
+      hasError = false;
+    } catch (e) {
+      pantalla.innerHTML = 'ERROR';
+      hasError = true;
+    }
+  }
+</script>
+</body>
+</html>
